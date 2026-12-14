@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peluquería y Alimentos · Pupitos Petshop</title>
+  <meta name="claude:search" content="Página de peluquería canina y alimentos para perros salchicha. Se filtran servicios, se reserva un turno con un formulario y se agregan alimentos a un carrito lateral. Estilo colorido, tipo tienda online de mascotas.">
+  <meta name="description" content="Peluquería canina para salchichas y alimento Royal Canin Dachshund Puppy y Adult en Pupitos Petshop.">
+  <link rel="icon" href="images/logo.jpg">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <div class="anuncio">
+    <div class="anuncio__pista">
+      <span>✂️ Turnos de peluquería de lunes a sábado</span><span>🎉 Código SALCHIAMOR: 20% OFF primer baño</span><span>🥣 Royal Canin Dachshund Puppy y Adult en stock</span>
+      <span>✂️ Turnos de peluquería de lunes a sábado</span><span>🎉 Código SALCHIAMOR: 20% OFF primer baño</span><span>🥣 Royal Canin Dachshund Puppy y Adult en stock</span>
+    </div>
+  </div>
+
+  <header class="nav">
+    <div class="contenedor nav__fila">
+      <a href="index.html" class="logo"><img class="logo__icono" src="images/logo.jpg" alt="Logo de Pupitos"><span>Pupi<b>tos</b></span></a>
+      <ul class="nav__links">
+        <li><a href="index.html#cachorros">Cachorros</a></li>
+        <li><a href="#peluqueria" class="activo">Peluquería</a></li>
+        <li><a href="#turnos">Turnos</a></li>
+        <li><a href="#alimentos">Royal Canin</a></li>
+        <li><a href="index.html#cuidados">Cuidados</a></li>
+      </ul>
+      <button class="nav__carrito">🛒 Carrito <span class="burbuja">0</span></button>
+      <button class="nav__burger" aria-label="Abrir menú">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO PELUQUERÍA ============ -->
+    <section class="hero-mini">
+      <span class="huellita" style="top:20%;left:80%">🫧</span>
+      <span class="huellita" style="top:60%;left:70%;animation-delay:1.5s">🫧</span>
+      <span class="huellita" style="top:30%;left:60%;animation-delay:.8s">✨</span>
+      <div class="contenedor">
+        <span class="etiqueta">Salchi-Spa</span>
+        <h1>Peluquería con<br><span style="color:var(--uva)">paciencia infinita</span> 🛁</h1>
+        <p class="sub">Mesas bajas, rampas y alzamos siempre en horizontal para cuidar su columna. Sin apuros, con premios y mucha música tranqui.</p>
+        <div class="hero__botones"><a href="#turnos" class="btn btn--coral">Reservar turno</a><a href="#alimentos" class="btn btn--blanco">Ver alimentos</a></div>
+      </div>
+      <div class="ola"><svg viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0 40 Q360 0 720 35 T1440 30 V70 H0Z" fill="#fff8ec"/></svg></div>
+    </section>
+
+    <!-- ============ SERVICIOS ============ -->
+    <section class="seccion" id="peluqueria">
+      <div class="contenedor">
+        <div class="centrado revelar">
+          <span class="etiqueta">Servicios</span>
+          <h2>Elegí el mimo ideal</h2>
+          <p class="sub">Filtrá por tipo de servicio y tocá "Reservar" para elegirlo en el formulario.</p>
+        </div>
+        <div class="tabs" role="tablist">
+          <button class="tab activo" data-cat="todos">Todos</button>
+          <button class="tab" data-cat="baño">🛁 Baños</button>
+          <button class="tab" data-cat="estética">✂️ Estética</button>
+          <button class="tab" data-cat="salud">🩺 Salud</button>
+        </div>
+        <div class="grilla-servicios" id="grillaServicios"></div>
+
+        <!-- Turnos -->
+        <div class="turnos" id="turnos">
+          <div class="revelar">
+            <span class="etiqueta">Agenda</span>
+            <h2>Reservá tu turno</h2>
+            <p class="sub">Elegí el servicio, el día y la hora. Te confirmamos por WhatsApp.</p>
+            <h3 style="margin-top:24px">📅 Mis últimos turnos</h3>
+            <ul class="lista-turnos" id="misTurnos"></ul>
+          </div>
+          <div class="tarjeta revelar">
+            <form class="form" id="formTurno">
+              <div class="fila">
+                <label>Nombre de tu salchi <input name="mascota" required placeholder="Ej: Oreo"></label>
+                <label>Tu nombre <input name="duenio" required placeholder="Ej: Vero"></label>
+              </div>
+              <label>Servicio <select name="servicio_id" id="servicio" required></select></label>
+              <div class="fila">
+                <label>Día <input type="date" name="fecha" id="fecha" required></label>
+                <label>Hora
+                  <select name="hora" required>
+                    <option>09:00</option><option>10:00</option><option>11:00</option><option>12:00</option>
+                    <option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option>
+                  </select>
+                </label>
+              </div>
+              <div class="fila">
+                <label>Tipo de pelo
+                  <select name="pelo"><option>Corto</option><option>Largo</option><option>Duro</option></select>
+                </label>
+                <label>WhatsApp <input name="telefono" type="tel" required placeholder="11 5555-5555"></label>
+              </div>
+              <label>Notas (miedos, alergias, etc.) <textarea name="notas" rows="2" placeholder="Ej: le asusta el secador"></textarea></label>
+              <button class="btn btn--coral" type="submit">Confirmar turno ✂️</button>
+              <div class="mensaje-ok" id="turnoOk" role="status"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ALIMENTOS ROYAL CANIN ============ -->
+    <section class="seccion alimentos" id="alimentos">
+      <div class="contenedor">
+        <div class="centrado revelar">
+          <span class="etiqueta">Nutrición por raza</span>
+          <h2>Royal Canin exclusivo para salchichas 🥣</h2>
+          <p class="sub">Solo trabajamos la línea Dachshund: croquetas pensadas para su hocico, sus huesos y su peso. Mové la barra y te decimos cuál le toca.</p>
+        </div>
+
+        <div class="selector-edad revelar">
+          <div>
+            <h3>¿Qué edad tiene tu salchi?</h3>
+            <p style="font-family:var(--fuente-titulo);font-size:2.4rem;font-weight:800;margin:0" id="edadTexto">3 meses</p>
+            <input type="range" id="edadMeses" min="1" max="24" value="3" aria-label="Edad en meses">
+            <div style="display:flex;justify-content:space-between;font-weight:800;font-size:.85rem"><span>1 mes</span><span>10 meses</span><span>2 años</span></div>
+          </div>
+          <div class="recomendacion" id="recomendacion" aria-live="polite"></div>
+        </div>
+
+        <div class="productos" id="productos"></div>
+        <p class="nota">* Precios de ejemplo para el proyecto. Presentaciones y disponibilidad sujetas a stock. Respetá siempre la tabla de raciones del envase y las indicaciones de tu veterinario. Royal Canin® es una marca registrada de su titular; Pupitos es un comercio revendedor.</p>
+
+        <div class="centrado revelar" style="margin-top:60px">
+          <span class="etiqueta">Complementos para su espalda</span>
+          <h2>Pensados para el lomo largo</h2>
+        </div>
+        <div class="productos" id="complementos"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Carrito lateral -->
+  <div class="velo"></div>
+  <aside class="carrito" aria-label="Carrito de compras">
+    <div class="carrito__cabeza"><h3 style="margin:0">🛒 Tu carrito</h3><button class="cerrar" aria-label="Cerrar">✕</button></div>
+    <div class="carrito__items"></div>
+    <div class="carrito__pie">
+      <p style="display:flex;justify-content:space-between;font-weight:800;font-size:1.2rem">Total <span id="total">$0</span></p>
+      <button class="btn btn--menta" id="finalizar" style="width:100%;justify-content:center">Pedir por WhatsApp 💬</button>
+    </div>
+  </aside>
+
+  <footer class="footer">
+    <div class="contenedor footer__grid">
+      <div>
+        <a href="index.html" class="logo" style="color:#fff"><img class="logo__icono" src="images/logo.jpg" alt="Logo de Pupitos"><span>Pupi<b>tos</b></span></a>
+        <p style="margin-top:12px">Petshop familiar especializado en perros salchicha.</p>
+      </div>
+      <div><h4>Navegá</h4><ul><li><a href="index.html">Inicio</a></li><li><a href="#peluqueria">Peluquería</a></li><li><a href="#alimentos">Alimentos</a></li><li><a href="index.html#cuidados">Cuidados</a></li></ul></div>
+      <div><h4>Horarios</h4><ul><li>Lun a Vie · 9 a 19 h</li><li>Sábados · 9 a 14 h</li><li>Domingos · ¡siesta salchichera!</li></ul></div>
+    </div>
+    <div class="autora">
+      <p>Sitio diseñado y programado por <b>Estela Oviedo Cortez</b> · Desarrolladora Web y Analista de Datos Jr</p>
+      <p>¿Querés una web así para tu negocio? Contactame:</p>
+      <div class="autora__links">
+        <a href="https://www.linkedin.com/in/estela-oviedo-cortez-796303228" target="_blank" rel="noopener">💼 LinkedIn</a>
+        <a href="https://github.com/Rumenco1221" target="_blank" rel="noopener">🐙 GitHub</a>
+      </div>
+    </div>
+    <p class="footer__copy">© <span class="anio"></span> Pupitos Petshop · Proyecto de portfolio · <a href="index.html#creditos">Créditos de las fotos</a></p>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

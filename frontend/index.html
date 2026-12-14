@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pupitos Petshop · El hogar de los salchichas</title>
+  <meta name="claude:search" content="Página de inicio de un petshop familiar especializado en perros salchicha. Muestra un carrusel de cachorros ilustrados, una campaña de promociones con cuenta regresiva y cupones, y tarjetas de cuidados de la raza. Estilo colorido y divertido, como una web de tienda de mascotas.">
+  <meta name="description" content="Pupitos Petshop: cachorros salchicha y arlequín, peluquería canina y alimento Royal Canin exclusivo para Dachshund.">
+  <meta property="og:title" content="Pupitos Petshop 🐶 #SalchiAmor">
+  <meta property="og:description" content="Cachorros salchicha, peluquería y nutrición especializada.">
+  <link rel="icon" href="images/logo.jpg">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Barra de anuncio animada (marquesina) -->
+  <div class="anuncio" aria-label="Novedades">
+    <div class="anuncio__pista">
+      <span>🎉 Campaña #SalchiAmor: 20% OFF en tu primer baño</span><span>🚚 Envío gratis de Royal Canin Dachshund en tu barrio</span><span>🐾 Nuevos cachorros arlequín esta semana</span><span>🎁 Sorteo de una cama ortopédica entre suscriptores</span>
+      <span>🎉 Campaña #SalchiAmor: 20% OFF en tu primer baño</span><span>🚚 Envío gratis de Royal Canin Dachshund en tu barrio</span><span>🐾 Nuevos cachorros arlequín esta semana</span><span>🎁 Sorteo de una cama ortopédica entre suscriptores</span>
+    </div>
+  </div>
+
+  <header class="nav">
+    <div class="contenedor nav__fila">
+      <a href="index.html" class="logo"><img class="logo__icono" src="images/logo.jpg" alt="Logo de Pupitos"><span>Pupi<b>tos</b></span></a>
+      <ul class="nav__links">
+        <li><a href="#cachorros" class="activo">Cachorros</a></li>
+        <li><a href="#campana">Promos</a></li>
+        <li><a href="#cuidados">Cuidados</a></li>
+        <li><a href="servicios.html">Peluquería</a></li>
+        <li><a href="servicios.html#alimentos">Royal Canin</a></li>
+      </ul>
+      <a class="nav__carrito" href="servicios.html#alimentos" style="text-decoration:none">🛒 Tienda</a>
+      <button class="nav__burger" aria-label="Abrir menú">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <span class="huellita" style="top:12%;left:48%">🐾</span>
+      <span class="huellita" style="top:70%;left:6%;animation-delay:1s">🐾</span>
+      <span class="huellita" style="top:30%;left:92%;animation-delay:2s">🦴</span>
+      <div class="contenedor hero__grid">
+        <div>
+          <span class="etiqueta">Petshop familiar desde el corazón</span>
+          <h1>Pequeños de patas,<br><span class="resalte">gigantes de amor</span></h1>
+          <p>En Pupitos vivimos por y para los salchichas: cachorros sanos y socializados, peluquería con paciencia infinita y nutrición pensada para su espalda larga.</p>
+          <div class="hero__botones">
+            <a href="#cachorros" class="btn btn--coral">Conocé a los cachorros 🐕</a>
+            <a href="servicios.html" class="btn btn--blanco">Reservar peluquería ✂️</a>
+          </div>
+          <div class="hero__stickers">
+            <span class="sticker">💉 Vacunas al día</span>
+            <span class="sticker">🩺 Control veterinario</span>
+            <span class="sticker">🏡 Crianza en familia</span>
+          </div>
+        </div>
+        <div class="hero__perro">
+          <div class="globo">¡Hola, soy Frodo! 🐾<br>¡Te estábamos esperando!</div>
+          <div class="blob">
+            <div class="frodo" id="frodo">
+              <img class="activa" src="images/frodo/frodo1.jpg" alt="Frodo de cachorro, sentado en su camita de estrellas">
+              <img src="images/frodo/frodo2.jpg" alt="Frodo de grande, mirando de costado">
+              <img src="images/frodo/frodo3.jpg" alt="Frodo de cachorro durmiendo panza arriba">
+              <img src="images/frodo/frodo4.jpg" alt="Frodo de cachorro dormido hecho una bolita">
+            </div>
+          </div>
+          <p class="frodo__pie">Frodo, el salchicha de la familia Pupitos 💛</p>
+        </div>
+      </div>
+      <div class="ola"><svg viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0 40 Q360 0 720 35 T1440 30 V70 H0Z" fill="#fff8ec"/></svg></div>
+    </section>
+
+    <!-- ============ CARRUSEL ============ -->
+    <section class="seccion" id="cachorros">
+      <div class="contenedor">
+        <div class="centrado revelar">
+          <span class="etiqueta">De 45 días a 1 año</span>
+          <h2>Salchichas buscando familia 💛</h2>
+          <p class="sub">Clásicos, colorados, negro y fuego y arlequín. Todos pequeñitos, todos con ganas de llenar tu casa de travesuras. Usá las flechas, los puntitos o deslizá con el dedo.</p>
+        </div>
+
+        <div class="carrusel revelar">
+          <button class="carrusel__flecha carrusel__flecha--izq" id="ant" aria-label="Anterior">‹</button>
+          <div class="carrusel__ventana"><div class="carrusel__pista" id="pista"></div></div>
+          <button class="carrusel__flecha carrusel__flecha--der" id="sig" aria-label="Siguiente">›</button>
+        </div>
+        <div class="carrusel__puntos" id="puntos"></div>
+
+        <div class="aviso-etico revelar">
+          <span>🤝</span>
+          <p><b>Compromiso Pupitos:</b> los cachorros nunca se separan de su mamá antes de los 60 días. Los de 45 días se pueden <b>reservar</b> y conocer en visitas. Nuestros arlequines provienen de cruzas responsables: <b>jamás cruzamos arlequín con arlequín</b>, porque puede causar sordera y ceguera en los cachorros.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GALERÍA ============ -->
+    <section class="seccion galeria-sec">
+      <div class="contenedor">
+        <div class="centrado revelar">
+          <span class="etiqueta">Salchi-galería</span>
+          <h2>Orejas largas, patitas cortas 📸</h2>
+          <p class="sub">Así son los salchichas que nos inspiran todos los días. Tocá una foto para verla en grande.</p>
+        </div>
+        <div class="galeria" id="galeria"></div>
+      </div>
+    </section>
+    <div class="visor" id="visor" role="dialog" aria-label="Foto ampliada"><button class="cerrar" aria-label="Cerrar">✕</button><img alt=""></div>
+
+    <!-- ============ CAMPAÑA DE MARKETING ============ -->
+    <section class="seccion campana" id="campana">
+      <div class="contenedor">
+        <div class="revelar">
+          <span class="etiqueta">Campaña del mes</span>
+          <div class="campana__hashtag">#SalchiAmor</div>
+          <h2>Mes Salchichero en Pupitos</h2>
+          <p class="sub">Porque un salchicha no es una mascota: es un integrante de la familia con orejas de terciopelo. Aprovechá las promos antes de que termine el mes.</p>
+          <div class="cuenta" id="cuenta" aria-live="polite"></div>
+        </div>
+
+        <div class="promos">
+          <article class="promo revelar" style="background:var(--sol);--giro:-2deg">
+            <div class="promo__icono">🛁</div>
+            <h3>20% OFF primer baño</h3>
+            <p>Para salchichas que visitan Pupitos por primera vez.</p>
+            <button class="promo__codigo" data-codigo="SALCHIAMOR">SALCHIAMOR 📋</button>
+          </article>
+          <article class="promo revelar" style="background:var(--menta);--giro:1.5deg">
+            <div class="promo__icono">🎒</div>
+            <h3>Kit Bienvenida Cachorro</h3>
+            <p>Royal Canin Dachshund Puppy + pretal ergonómico + chapita grabada con su nombre.</p>
+            <button class="promo__codigo" data-codigo="KITPUPI">KITPUPI 📋</button>
+          </article>
+          <article class="promo revelar" style="background:#a0e7ff;--giro:-1deg">
+            <div class="promo__icono">📸</div>
+            <h3>Concurso de fotos</h3>
+            <p>Subí la foto de tu salchi con <b>#SalchiAmor</b> y etiquetá a @pupitos.petshop. ¡La más votada gana un mes de baños!</p>
+            <button class="promo__codigo" data-codigo="#SalchiAmor">#SalchiAmor 📋</button>
+          </article>
+        </div>
+
+        <div class="newsletter revelar">
+          <div>
+            <h3 style="font-size:2rem">Sumate a la Salchi-Familia 💌</h3>
+            <p>Tips de cuidado, recordatorio de vacunas y promos exclusivas. Participás del sorteo de una cama ortopédica.</p>
+          </div>
+          <form id="formNews" novalidate>
+            <input type="email" id="emailNews" placeholder="tuemail@ejemplo.com" aria-label="Tu email" required>
+            <button class="btn" type="submit">¡Me sumo! 🎉</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SALCHI-DATOS ============ -->
+    <section class="seccion">
+      <div class="contenedor centrado">
+        <span class="etiqueta revelar">Salchi-datos</span>
+        <h2 class="revelar">¿Sabías que…?</h2>
+        <div class="datos">
+          <div class="dato revelar"><b data-meta="16">0</b>años de compañía: pueden vivir hasta 12–16 años</div>
+          <div class="dato revelar"><b data-meta="3">0</b>tipos de pelo: corto, largo y duro</div>
+          <div class="dato revelar"><b data-meta="3">0</b>tamaños: estándar, miniatura y kaninchen</div>
+          <div class="dato revelar"><b data-meta="1">0</b>columna larguísima para cuidar entre todos</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ REFLEXIÓN Y CUIDADOS ============ -->
+    <section class="seccion reflexion" id="cuidados">
+      <div class="contenedor">
+        <div class="centrado revelar">
+          <span class="etiqueta">Reflexión</span>
+          <h2>Cuidar a un salchicha es un acto de amor</h2>
+        </div>
+
+        <blockquote class="cita revelar">
+          Un salchicha no te pide mucho: un rincón tibio, tu voz cuando llegás y que no lo dejes saltar del sillón. A cambio te da quince años de lealtad con forma de salchicha. Su espalda es larga y frágil, pero su corazón es enorme. Cuidarlo no es un gasto ni una obligación: es devolverle, todos los días, un poquito de todo lo que nos da.
+          <footer>— La familia Pupitos 🐾</footer>
+        </blockquote>
+
+        <div class="cuidados">
+          <article class="cuidado revelar">
+            <div class="cuidado__icono" style="background:#ffc6e0">🦴</div>
+            <h3>Su espalda primero</h3>
+            <p>Evitá saltos y escaleras.</p>
+            <div class="cuidado__mas"><p>Usá rampas para el sillón y la cama. Para alzarlo, sostené el pecho con una mano y la cola-cadera con la otra: siempre horizontal, como una bandeja.</p></div>
+            <span class="cuidado__toggle">Leer más ▼</span>
+          </article>
+          <article class="cuidado revelar">
+            <div class="cuidado__icono" style="background:#ffd93d">⚖️</div>
+            <h3>Peso ideal</h3>
+            <p>Cada kilo de más pesa en su columna.</p>
+            <div class="cuidado__mas"><p>Medí la ración según el envase y su peso, y contá los premios dentro de las calorías del día. Deberías poder palpar sus costillas sin verlas.</p></div>
+            <span class="cuidado__toggle">Leer más ▼</span>
+          </article>
+          <article class="cuidado revelar">
+            <div class="cuidado__icono" style="background:#a0e7ff">🦺</div>
+            <h3>Pretal, no collar</h3>
+            <p>Protege su cuello y su espalda.</p>
+            <div class="cuidado__mas"><p>Un pretal en forma de "Y" reparte la fuerza en el pecho. Los tirones con collar pueden lastimar el cuello de razas de lomo largo.</p></div>
+            <span class="cuidado__toggle">Leer más ▼</span>
+          </article>
+          <article class="cuidado revelar">
+            <div class="cuidado__icono" style="background:#c7f9cc">👂</div>
+            <h3>Orejas y dientes</h3>
+            <p>Revisión semanal.</p>
+            <div class="cuidado__mas"><p>Sus orejas caídas guardan humedad: limpialas con solución veterinaria. Cepillá sus dientes varias veces por semana con pasta para perros.</p></div>
+            <span class="cuidado__toggle">Leer más ▼</span>
+          </article>
+          <article class="cuidado revelar">
+            <div class="cuidado__icono" style="background:#e2d4ff">🧠</div>
+            <h3>Mente ocupada</h3>
+            <p>Son cazadores inteligentes y tercos.</p>
+            <div class="cuidado__mas"><p>Juegos de olfato, juguetes rellenables y paseos cortos y frecuentes. Socializalo desde chiquito (después de las vacunas) con personas, perros y ruidos.</p></div>
+            <span class="cuidado__toggle">Leer más ▼</span>
+          </article>
+          <article class="cuidado revelar">
+            <div class="cuidado__icono" style="background:#ffe0b3">🩺</div>
+            <h3>Veterinario de confianza</h3>
+            <p>Vacunas, desparasitación y controles.</p>
+            <div class="cuidado__mas"><p>Si ves que le cuesta caminar, arrastra las patitas traseras o llora al alzarlo, consultá al veterinario de inmediato: en la columna, actuar rápido hace la diferencia.</p></div>
+            <span class="cuidado__toggle">Leer más ▼</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACTO ============ -->
+    <section class="seccion" id="contacto">
+      <div class="contenedor turnos">
+        <div class="revelar">
+          <span class="etiqueta">Visitanos</span>
+          <h2>¿Te enamoraste de algún cachorro?</h2>
+          <p class="sub">Escribinos y coordinamos una visita para que lo conozcas en persona. Te contamos todo sobre su alimentación, vacunas y cuidados.</p>
+          <a href="servicios.html" class="btn btn--menta">Ver peluquería y alimentos →</a>
+        </div>
+        <div class="tarjeta revelar">
+          <form class="form" id="formContacto">
+            <div class="fila">
+              <label>Tu nombre <input name="nombre" required placeholder="Ej: Vero"></label>
+              <label>WhatsApp <input name="telefono" type="tel" required placeholder="11 5555-5555"></label>
+            </div>
+            <label>Mensaje <textarea id="mensaje" name="mensaje" rows="4" required placeholder="¡Hola! Quiero conocer a…"></textarea></label>
+            <button class="btn btn--coral" type="submit">Enviar consulta 💌</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="contenedor footer__grid">
+      <div>
+        <a href="index.html" class="logo" style="color:#fff"><img class="logo__icono" src="images/logo.jpg" alt="Logo de Pupitos"><span>Pupi<b>tos</b></span></a>
+        <p style="margin-top:12px">Petshop familiar especializado en perros salchicha. Cachorros, peluquería y nutrición con amor.</p>
+      </div>
+      <div><h4>Navegá</h4><ul><li><a href="#cachorros">Cachorros</a></li><li><a href="#campana">Promos</a></li><li><a href="servicios.html">Peluquería</a></li><li><a href="servicios.html#alimentos">Alimentos</a></li></ul></div>
+      <div><h4>Horarios</h4><ul><li>Lun a Vie · 9 a 19 h</li><li>Sábados · 9 a 14 h</li><li>Domingos · ¡siesta salchichera!</li></ul></div>
+    </div>
+    <details class="contenedor creditos" id="creditos">
+      <summary>📷 Créditos de las fotos (Wikimedia Commons)</summary>
+      <ul id="listaCreditos"></ul>
+    </details>
+    <div class="autora">
+      <p>Sitio diseñado y programado por <b>Estela Oviedo Cortez</b> · Desarrolladora Web y Analista de Datos Jr</p>
+      <p>¿Querés una web así para tu negocio? Contactame:</p>
+      <div class="autora__links">
+        <a href="https://www.linkedin.com/in/estela-oviedo-cortez-796303228" target="_blank" rel="noopener">💼 LinkedIn</a>
+        <a href="https://github.com/Rumenco1221" target="_blank" rel="noopener">🐙 GitHub</a>
+      </div>
+    </div>
+    <p class="footer__copy">© <span class="anio"></span> Pupitos Petshop · Proyecto de portfolio · Hecho con HTML, CSS, JavaScript, Python y SQL</p>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
