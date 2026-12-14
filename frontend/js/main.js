@@ -458,9 +458,36 @@ function iniciarCarrito() {
   pintar();
 }
 
+// ---------- 13. Botones fluorescentes ----------
+// Cada clic pinta el botón con el siguiente color neón y lanza chispitas.
+function iniciarNeon() {
+  const neones = ["#39ff14", "#ff2bd6", "#00f0ff", "#fffb00", "#ff5e3a", "#b026ff", "#ff9f00"];
+  let n = 0;
+  const botones = ".btn, .promo__codigo, .tab, .nav__carrito, .carrusel__flecha, .nav__links a, .autora__links a, .cerrar";
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest(botones);
+    if (!b) return;
+    const color = neones[n++ % neones.length];
+    // En las pestañas solo brilla la elegida, así se sigue viendo cuál está activa
+    if (b.classList.contains("tab")) $$(".tab.neon").forEach(t => t.classList.remove("neon"));
+    b.style.setProperty("--neon", color);
+    b.classList.add("neon");
+    b.classList.remove("neon-flash"); void b.offsetWidth; b.classList.add("neon-flash");
+    for (let i = 0; i < 10; i++) {
+      const c = document.createElement("span");
+      const ang = (Math.PI * 2 * i) / 10, dist = 30 + Math.random() * 30;
+      c.className = "chispa";
+      c.style.cssText = `left:${e.clientX - 5}px;top:${e.clientY - 5}px;background:${color};box-shadow:0 0 8px ${color};--dx:${Math.cos(ang) * dist}px;--dy:${Math.sin(ang) * dist}px`;
+      document.body.append(c);
+      setTimeout(() => c.remove(), 750);
+    }
+  });
+}
+
 // ---------- Arranque ----------
 document.addEventListener("DOMContentLoaded", () => {
   iniciarNav();
+  iniciarNeon();
   iniciarHero();
   iniciarCarrusel();
   iniciarGaleria();

@@ -378,3 +378,34 @@ p { margin: 0 0 1em; }
 
 /* Menu hamburguesa tambien en tablets (evita que el menu tape el logo) */
 @media (max-width: 900px) { .nav__links { position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; background: var(--crema); border-bottom: 3px solid var(--tinta); padding: 10px 4%; display: none; } .nav__links.abierto { display: flex; } .nav__burger { display: block; } }
+
+/* ===== Tarjetas de cuidados: brillo neon, borde arcoiris y animaciones ===== */
+@property --giro-borde { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+.cuidado { --brillo: #f15bb5; isolation: isolate; background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.95) 50%, transparent 65%) -150% 0 / 250% 100% no-repeat, #fff; box-shadow: 0 0 0 0 transparent; animation: latido 3.2s ease-in-out infinite; transition: transform .45s cubic-bezier(.34,1.56,.64,1), box-shadow .35s, background-position .9s; }
+.cuidado:nth-child(1) { --brillo: #f15bb5; } .cuidado:nth-child(2) { --brillo: #ffb703; animation-delay: .5s; } .cuidado:nth-child(3) { --brillo: #4d96ff; animation-delay: 1s; } .cuidado:nth-child(4) { --brillo: #2ec4b6; animation-delay: 1.5s; } .cuidado:nth-child(5) { --brillo: #9b5de5; animation-delay: 2s; } .cuidado:nth-child(6) { --brillo: #ff6b6b; animation-delay: 2.5s; }
+.cuidado::after { content: ""; position: absolute; inset: -6px; z-index: -1; border-radius: 28px; padding: 6px; background: conic-gradient(from var(--giro-borde), #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #9b5de5, #f15bb5, #ff6b6b); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: opacity .3s; animation: girar-borde 2.5s linear infinite; }
+.cuidado:hover, .cuidado:focus-visible, .cuidado.abierto { transform: translateY(-12px) rotate(-1.5deg) scale(1.04); background-position: 150% 0, 0 0; border-color: var(--brillo); box-shadow: 0 0 18px var(--brillo), 0 0 46px color-mix(in srgb, var(--brillo) 55%, transparent), 0 18px 30px rgba(43,34,64,.25); animation-play-state: paused; }
+.cuidado:nth-child(even):hover { transform: translateY(-12px) rotate(1.5deg) scale(1.04); }
+.cuidado:hover::after, .cuidado.abierto::after { opacity: 1; }
+.cuidado h3 { transition: color .3s; } .cuidado:hover h3 { color: var(--brillo); text-shadow: 0 0 14px color-mix(in srgb, var(--brillo) 45%, transparent); }
+.cuidado__icono { transition: transform .5s cubic-bezier(.34,1.56,.64,1), box-shadow .3s; box-shadow: 0 0 0 transparent; }
+.cuidado:hover .cuidado__icono { animation: saltito .7s ease-in-out infinite alternate; box-shadow: 0 0 16px var(--brillo), 0 0 0 4px #fff, 0 0 0 7px var(--brillo); }
+.cuidado.abierto { background: linear-gradient(160deg, #fff 55%, color-mix(in srgb, var(--brillo) 18%, #fff)); }
+.cuidado__toggle { display: inline-block; transition: transform .3s; } .cuidado:hover .cuidado__toggle { transform: translateX(6px); color: var(--brillo); }
+.cuidados .revelar { transform: translateY(50px) scale(.7) rotate(-6deg); transition: opacity .6s, transform .8s cubic-bezier(.34,1.56,.64,1); }
+.cuidados .revelar.visible { transform: none; }
+.cuidados .revelar:nth-child(2) { transition-delay: .1s; } .cuidados .revelar:nth-child(3) { transition-delay: .2s; } .cuidados .revelar:nth-child(4) { transition-delay: .3s; } .cuidados .revelar:nth-child(5) { transition-delay: .4s; } .cuidados .revelar:nth-child(6) { transition-delay: .5s; }
+@keyframes latido { 0%, 100% { box-shadow: 0 0 0 0 transparent; } 50% { box-shadow: 0 0 22px color-mix(in srgb, var(--brillo) 50%, transparent); } }
+@keyframes girar-borde { to { --giro-borde: 360deg; } }
+@keyframes saltito { from { transform: translateY(0) rotate(-10deg) scale(1); } to { transform: translateY(-8px) rotate(10deg) scale(1.15); } }
+@media (prefers-reduced-motion: reduce) { .cuidado, .cuidado::after, .cuidado__icono { animation: none !important; } }
+.cuidados .cuidado:is(:hover, :focus-visible, .abierto) { animation: none; transform: translateY(-12px) rotate(-1.5deg) scale(1.04); box-shadow: 0 0 18px var(--brillo), 0 0 46px color-mix(in srgb, var(--brillo) 55%, transparent), 0 18px 30px rgba(43,34,64,.25); }
+.cuidados .cuidado:nth-child(even):is(:hover, :focus-visible, .abierto) { transform: translateY(-12px) rotate(1.5deg) scale(1.04); }
+
+/* ===== Botones fluorescentes al hacer clic ===== */
+.neon { background: var(--neon) !important; color: #1a1033 !important; border-color: #1a1033 !important; box-shadow: 0 0 12px var(--neon), 0 0 32px var(--neon), 4px 4px 0 #1a1033 !important; text-shadow: 0 0 6px rgba(255,255,255,.8); transition: background .25s, box-shadow .25s, transform .15s; }
+.neon-flash { animation: destello .6s ease-out; }
+@keyframes destello { 0% { filter: brightness(1.8) saturate(1.6); transform: scale(.92); } 40% { transform: scale(1.08); } 100% { filter: none; transform: scale(1); } }
+.chispa { position: fixed; width: 10px; height: 10px; border-radius: 50%; pointer-events: none; z-index: 400; animation: chispa .7s ease-out forwards; }
+@keyframes chispa { to { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .neon-flash, .chispa { animation: none !important; } .chispa { display: none; } }
