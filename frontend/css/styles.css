@@ -375,3 +375,6 @@ p { margin: 0 0 1em; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Menu hamburguesa tambien en tablets (evita que el menu tape el logo) */
+@media (max-width: 900px) { .nav__links { position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; background: var(--crema); border-bottom: 3px solid var(--tinta); padding: 10px 4%; display: none; } .nav__links.abierto { display: flex; } .nav__burger { display: block; } }
