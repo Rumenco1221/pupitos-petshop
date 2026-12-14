@@ -409,3 +409,18 @@ p { margin: 0 0 1em; }
 .chispa { position: fixed; width: 10px; height: 10px; border-radius: 50%; pointer-events: none; z-index: 400; animation: chispa .7s ease-out forwards; }
 @keyframes chispa { to { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .neon-flash, .chispa { animation: none !important; } .chispa { display: none; } }
+
+
+/* ===== Mismo efecto de las tarjetas, ahora en los botones ===== */
+.btn, .tab, .promo__codigo, .nav__carrito, .autora__links a, .nav__links a { position: relative; }
+.btn, .tab, .promo__codigo, .nav__carrito, .carrusel__flecha, .autora__links a, .nav__links a { isolation: isolate; --brillo: #ff2bd6; transition: transform .45s cubic-bezier(.34,1.56,.64,1), box-shadow .3s, background .25s, color .25s; }
+.btn--coral { --brillo: #ff5e3a; } .btn--menta { --brillo: #39ff14; } .btn--blanco { --brillo: #00f0ff; } .tab { --brillo: #b026ff; } .promo__codigo { --brillo: #fffb00; } .carrusel__flecha { --brillo: #ff9f00; } .nav__carrito { --brillo: #00f0ff; }
+.btn::after, .tab::after, .promo__codigo::after, .nav__carrito::after, .carrusel__flecha::after, .autora__links a::after, .nav__links a::after { content: ""; position: absolute; inset: -5px; z-index: -1; border-radius: inherit; padding: 4px; background: conic-gradient(from var(--giro-borde), #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #9b5de5, #f15bb5, #ff6b6b); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: opacity .3s; animation: girar-borde 2s linear infinite; pointer-events: none; }
+:is(.btn, .tab, .promo__codigo, .nav__carrito, .autora__links a, .nav__links a):is(:hover, :focus-visible) { transform: translateY(-5px) rotate(-2deg) scale(1.07); box-shadow: 0 0 14px var(--brillo), 0 0 34px color-mix(in srgb, var(--brillo) 55%, transparent), 4px 4px 0 var(--tinta); }
+:is(.btn, .tab, .promo__codigo, .autora__links a):nth-child(even):is(:hover, :focus-visible) { transform: translateY(-5px) rotate(2deg) scale(1.07); }
+.carrusel__flecha:is(:hover, :focus-visible) { transform: translateY(-50%) scale(1.15) rotate(-8deg); box-shadow: 0 0 14px var(--brillo), 0 0 34px color-mix(in srgb, var(--brillo) 55%, transparent); }
+:is(.btn, .tab, .promo__codigo, .nav__carrito, .carrusel__flecha, .autora__links a, .nav__links a):is(:hover, :focus-visible)::after { opacity: 1; }
+.neon { --brillo: var(--neon); }
+:is(.btn, .tab):active { transform: translateY(2px) scale(.95) !important; }
+@media (prefers-reduced-motion: reduce) { .btn::after, .tab::after, .promo__codigo::after, .nav__carrito::after, .carrusel__flecha::after, .autora__links a::after, .nav__links a::after { animation: none !important; } }
+.ola { pointer-events: none; z-index: 0; } .hero__botones { position: relative; z-index: 2; }
