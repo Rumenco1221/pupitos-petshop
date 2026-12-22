@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pupitos Petshop</title>
+<meta name="claude:search" content="Página de inicio de Pupitos, un petshop. En el centro, 70.000 partículas brillantes en naranja, rosa, violeta y cian forman una galaxia espiral, un planeta con anillo y el texto PUPITOS PETSHOP, viajando en remolino entre forma y forma. Debajo hay rubros y datos de contacto. Landing page animada en 3D con three.js y bloom.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;700&display=swap">
+<style>
+/* Noche violeta + los cuatro colores de las partículas. Una sola paleta, siempre oscura. */
+:root{color-scheme:dark;--night:#0a0516;--ink:#fff6fb;--soft:#cfc2e6;--orange:#ff8a1f;--pink:#ff5cab;--violet:#a879ff;--cyan:#2bd9ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--ink);font:400 17px/1.5 Fredoka,"Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1,h2{font-weight:500;font-size:clamp(32px,4.2vw,50px);line-height:1.05;text-wrap:balance}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero>header,.hero>.copy{position:relative;z-index:1;padding:20px max(4vw,16px)}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:700;text-decoration:none}
+.brand svg{width:32px;height:32px;fill:var(--orange)}
+nav{display:flex;gap:4px}
+nav a{padding:10px 12px;text-decoration:none;border-radius:99px}
+nav a:hover{background:#ffffff1f}
+.copy{display:flex;align-items:end;justify-content:space-between;gap:20px 40px;flex-wrap:wrap;padding-bottom:max(28px,4vh)!important}
+.copy h1{max-width:15em;font-size:clamp(26px,3vw,40px)}
+.acts{display:flex;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:99px;background:var(--orange);color:#1c0a00;font-weight:500;text-decoration:none}
+.btn:hover{background:#ffa44f}
+#play{width:48px;height:48px;border-radius:50%;border:2px solid #ffffff66;background:#0a051699;color:inherit;display:grid;place-items:center;cursor:pointer}
+#play svg{width:18px;height:18px;fill:currentColor}
+#play .go,#play[aria-pressed=true] .stop{display:none}
+#play[aria-pressed=true] .go{display:block}
+/* Se ve mientras carga la animación, y queda si el navegador no tiene WebGL */
+.plain{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-weight:700;font-size:clamp(48px,12vw,150px);line-height:.95;color:var(--pink);transition:opacity .8s}
+.on .plain{opacity:0}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(#0a051600,#0a0516);pointer-events:none}
+</style>
+<section class="hero" id="inicio">
+  <div class="plain" aria-hidden="true">PUPITOS<br>PETSHOP</div>
+  <canvas id="sky" role="img" aria-label="Partículas brillantes que forman una galaxia, un planeta con anillo y las palabras Pupitos Petshop"></canvas>
+  <header>
+    <a class="brand" href="#inicio">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="6" cy="14" rx="3.3" ry="4.4" transform="rotate(-20 6 14)"/><ellipse cx="12" cy="7.5" rx="3.4" ry="4.8"/><ellipse cx="20" cy="7.5" rx="3.4" ry="4.8"/><ellipse cx="26" cy="14" rx="3.3" ry="4.4" transform="rotate(20 26 14)"/><path d="M16 14.5c4 0 8.500 5 8.500 9.200 0 3-2.300 4.300-4.600 4.300-1.600 0-2.500-.7-3.900-.7s-2.300.7-3.900.7c-2.300 0-4.600-1.300-4.600-4.300C7.500 19.500 12 14.500 16 14.500z"/></svg>
+      Pupitos</a>
+    <nav aria-label="Principal"><a href="#productos">Productos</a><a href="#contacto">Contacto</a></nav>
+  </header>
+  <div class="copy">
+    <h1>Todo para tu mascota, del plato a la cucha</h1>
+    <div class="acts">
+      <a class="btn" href="#productos">Ver productos</a>
+      <button id="play" type="button" aria-pressed="false" aria-label="Pausar animación">
+        <svg class="stop" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg>
+        <svg class="go" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 1.500 16 9 4 16.500z"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<style>
+.shop{padding-top:clamp(40px,6vw,80px)}
+.shop h2,.shop>p{padding:0 max(4vw,16px)}
+.shop>p{color:var(--soft);margin:12px 0 32px}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.cols article{padding:28px max(2vw,16px) 32px;color:#160720;display:flex;flex-direction:column;gap:8px}
+.cols svg{width:100%;height:clamp(110px,15vw,190px);margin-bottom:12px}
+.cols h3{font-size:clamp(21px,2vw,27px);font-weight:700;line-height:1.1}
+@media(max-width:900px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="shop" id="productos">
+  <h2>Qué vas a encontrar</h2>
+  <p>Rubros de ejemplo: cambialos por los que vendés.</p>
+  <div class="cols">
+    <article style="background:var(--orange)">
+      <svg viewBox="0 0 200 140" aria-hidden="true"><path d="M58 62c0-34 20-40 42-40s42 6 42 40z" fill="#8a3b00"/><g fill="#c96a1c"><circle cx="78" cy="48" r="9"/><circle cx="102" cy="36" r="9"/><circle cx="122" cy="50" r="9"/><circle cx="98" cy="55" r="8"/></g><path d="M34 60h132l18 58q2 8-8 8H24q-10 0-8-8z" fill="#fff6fb"/><path d="M150 60h16l18 58q2 8-8 8h-16q6-2 4-10z" fill="#ffd3a8"/><path d="M80 86q-9-8-14 0-6 8 3 11-4 9 6 9 7 0 8-8h34q1 8 8 8 10 0 6-9 9-3 3-11-5-8-14 0z" fill="#ff8a1f"/></svg>
+      <h3>Alimento</h3><p>Balanceados y snacks para perros y gatos.</p></article>
+    <article style="background:var(--pink)">
+      <svg viewBox="0 0 200 140" aria-hidden="true"><ellipse cx="100" cy="128" rx="62" ry="7" fill="#c42f77"/><circle cx="100" cy="70" r="54" fill="#fff6fb"/><path d="M100 124a54 54 0 0 0 38-92q12 58-62 86 11 6 24 6z" fill="#ffc4e0"/><path d="M58 36q34 30 8 78M142 36q-34 30-8 78" fill="none" stroke="#7a0f45" stroke-width="7" stroke-linecap="round"/></svg>
+      <h3>Juguetes</h3><p>Pelotas, mordillos y rascadores.</p></article>
+    <article style="background:var(--violet)">
+      <svg viewBox="0 0 200 140" aria-hidden="true"><path d="M62 48h56q14 0 14 14v52q0 14-14 14H62q-14 0-14-14V62q0-14 14-14z" fill="#fff6fb"/><path d="M112 48h6q14 0 14 14v52q0 14-14 14h-6q8-4 8-14V62q0-10-8-14z" fill="#d9c6ff"/><path d="M78 30h24v18H78zM70 16h46q10 0 10 10h-14v4H70z" fill="#3a1478"/><path d="M48 76h84v30H48z" fill="#5a26b0"/><g fill="#fff6fb"><circle cx="156" cy="52" r="14"/><circle cx="174" cy="84" r="9"/><circle cx="152" cy="104" r="6"/></g></svg>
+      <h3>Higiene</h3><p>Shampoo, cepillos y piedritas.</p></article>
+    <article style="background:var(--cyan)">
+      <svg viewBox="0 0 200 140" aria-hidden="true"><path d="M22 74q0-38 38-38h80q38 0 38 38v30H22z" fill="#04627a"/><ellipse cx="100" cy="88" rx="62" ry="22" fill="#fff6fb"/><path d="M14 82q0-14 14-14t16 14q4 18 56 18t56-18q2-14 16-14t14 14v26q0 20-22 20H36q-22 0-22-20z" fill="#0889a8"/><path d="M160 72q4-4 12-4 14 0 14 14v26q0 20-22 20h-14q20-4 18-28-1-18-8-28z" fill="#067089"/></svg>
+      <h3>Descanso y paseo</h3><p>Cuchas, collares, correas y ropa.</p></article>
+  </div>
+</section>
+
+<style>
+footer{padding:clamp(40px,6vw,80px) max(4vw,16px) 32px}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(210px,30%)),1fr));gap:24px;margin:28px 0 48px}
+dt{color:var(--soft)}
+dd{margin:4px 0 0;font-size:21px;font-weight:500;border-bottom:2px dashed #ffffff4d;padding-bottom:10px}
+footer small{font-size:15px;color:var(--soft)}
+</style>
+<footer id="contacto">
+  <h2>Visitanos o escribinos</h2>
+  <dl>
+    <div><dt>Dirección</dt><dd>A completar</dd></div>
+    <div><dt>Horario</dt><dd>A completar</dd></div>
+    <div><dt>WhatsApp</dt><dd>A completar</dd></div>
+    <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/verito_mdp82/">@verito_mdp82</a></dd></div>
+    <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/estela-oviedo-cortez-796303228/">Ver mi perfil</a></dd></div>
+    <div><dt>GitHub</dt><dd><a href="https://github.com/Rumenco1221">Rumenco1221</a></dd></div>
+  </dl>
+  <small>Pupitos Petshop</small>
+</footer>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+/* ---------- Ajustes fáciles de tocar ---------- */
+const COUNT = 70000;
+const COLORS = ['#ff7a12', '#ff2f92', '#8a3dff', '#12cfff'];   // naranja, rosa, violeta, cian
+const LINES = ['PUPITOS', 'PETSHOP'];
+const HOLD = [5, 5, 6];          // segundos quietos: galaxia, planeta, texto
+const TRAVEL = 3.6;              // segundos de remolino entre formas
+const BLOOM = [0.55, 0.5, 0.38];  // resplandor en cada forma
+const BLOOM_TRAVEL = 0.6;
+
+const hero = document.querySelector('.hero'), canvas = document.getElementById('sky');
+const rnd = Math.random, TAU = Math.PI * 2;
+const gauss = () => (rnd() + rnd() + rnd() + rnd() - 2) / 2;
+
+/* ---------- Las tres formas ---------- */
+const galaxy = new Float32Array(COUNT * 3), planet = new Float32Array(COUNT * 3), text = new Float32Array(COUNT * 3);
+const tone = new Float32Array(COUNT * 3);   // posición en la paleta (0 a 3) para cada forma
+const seed = new Float32Array(COUNT * 4);
+const R = 2.7;                              // radio del planeta
+
+for (let i = 0; i < COUNT; i++) {
+  const k = i * 3;
+  for (let j = 0; j < 4; j++) seed[i * 4 + j] = rnd();
+
+  // Galaxia: núcleo + cuatro brazos
+  const core = rnd() < 0.13;
+  const r = core ? Math.abs(gauss()) * 2.2 : 0.7 + 6.3 * Math.pow(rnd(), 0.8);
+  const spread = core ? TAU : 0.62;
+  const a = core ? rnd() * TAU : Math.floor(rnd() * 4) * TAU / 4 + r * 0.72 + gauss() * spread + (rnd() < .15 ? gauss() * 2 : 0);
+  galaxy[k] = Math.cos(a) * r;
+  galaxy[k + 1] = gauss() * (core ? 0.9 * Math.exp(-r * .6) + .1 : 0.28);
+  galaxy[k + 2] = Math.sin(a) * r;
+  tone[k] = Math.min(3, Math.max(0, r / 6.2 * 3 + gauss() * 0.7));
+
+  // Planeta con anillo
+  if (rnd() < 0.56) {
+    const y = rnd() * 2 - 1, t = rnd() * TAU, s = Math.sqrt(1 - y * y);
+    planet[k] = Math.cos(t) * s * R; planet[k + 1] = y * R; planet[k + 2] = Math.sin(t) * s * R;
+    const band = Math.sin(y * 9 + Math.sin(t * 3) * 0.35);
+    tone[k + 1] = Math.min(1.9, Math.max(0, 0.85 + band * 0.8 + gauss() * 0.25));
+  } else {
+    let q = rnd(); if (q > 0.6 && q < 0.68) q = rnd() * 0.58;       // hueco del anillo
+    const rr = 3.65 + q * 2.35, t = rnd() * TAU;
+    planet[k] = Math.cos(t) * rr; planet[k + 1] = gauss() * 0.05; planet[k + 2] = Math.sin(t) * rr;
+    tone[k + 1] = q < 0.6 ? 3 - q * 0.9 : 2.1 - (q - .68) * .5;
+  }
+}
+
+async function writeText() {
+  try { await Promise.race([document.fonts.load('700 200px Fredoka', LINES.join('')), new Promise(f => setTimeout(f, 2500))]); } catch {}
+  const c = document.createElement('canvas'); c.width = 1400; c.height = 720;
+  const g = c.getContext('2d', { willReadFrequently: true });
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff';
+  LINES.forEach((line, n) => {
+    g.font = '700 300px Fredoka, "Arial Rounded MT Bold", "Trebuchet MS", sans-serif';
+    const fit = Math.min(1, 1340 / g.measureText(line).width);
+    g.font = g.font.replace('300px', Math.floor(300 * fit) + 'px');
+    g.fillText(line, 700, 200 + n * 310);
+  });
+  const px = g.getImageData(0, 0, 1400, 720).data, spots = [];
+  for (let y = 0; y < 720; y += 2) for (let x = 0; x < 1400; x += 2) if (px[(y * 1400 + x) * 4 + 3] > 140) spots.push(x, y);
+  for (let i = 0; i < COUNT; i++) {
+    const s = Math.floor(rnd() * spots.length / 2) * 2, k = i * 3;
+    const x = spots[s] + rnd() * 2, y = spots[s + 1] + rnd() * 2;
+    text[k] = (x - 700) / 100; text[k + 1] = (355 - y) / 100; text[k + 2] = gauss() * 0.3;
+    tone[k + 2] = Math.min(3, Math.max(0, (x - 60) / 1280 * 3 + gauss() * 0.35));
+  }
+}
+
+/* ---------- Shaders: todo el movimiento ocurre en la placa de video ---------- */
+const vertexShader = `
+attribute vec3 aPlanet, aText, aTone;
+attribute vec4 aSeed;
+uniform float uTime, uT, uPx, uFit, uTextFit;
+uniform int uFrom, uTo;
+uniform vec3 uColors[4];
+varying vec3 vColor;
+varying float vAlpha;
+
+mat2 rot(float a){ float c=cos(a), s=sin(a); return mat2(c,-s,s,c); }
+vec3 palette(float x){
+  x = clamp(x, 0., 3.);
+  if (x < 1.) return mix(uColors[0], uColors[1], x);
+  if (x < 2.) return mix(uColors[1], uColors[2], x - 1.);
+  return mix(uColors[2], uColors[3], x - 2.);
+}
+// xyz = posición, w = brillo
+vec4 shape(int i){
+  vec3 p; float b = 1.;
+  if (i == 0) {
+    p = position; p.xz = rot(uTime * .3) * p.xz;
+    b = mix(.32, .95, smoothstep(.2, 3.5, length(position)));
+    p.yz = rot(-.95) * p.yz; p.xy = rot(.22) * p.xy; p *= uFit * .84;
+  } else if (i == 1) {
+    p = aPlanet;
+    bool ring = length(p) > ${(R + 0.3).toFixed(2)};
+    p.xz = rot(uTime * (ring ? .5 : .28)) * p.xz;
+    p.yz = rot(-.34) * p.yz; p.xy = rot(.36) * p.xy;
+    // lo que queda detrás del planeta se oculta; un costado queda en sombra
+    float front = smoothstep(-.15, .35, p.z);
+    float inside = 1. - smoothstep(${(R - 0.06).toFixed(2)}, ${(R + 0.03).toFixed(2)}, length(p.xy));
+    b = ring ? mix(1., front, inside) * .95 : front * mix(.3, 1.5, smoothstep(-.7, .8, dot(normalize(p), normalize(vec3(-.6,.55,.6)))));
+    p *= uFit;
+  } else {
+    p = aText * uTextFit;
+    p.z += sin(uTime * 1.4 + aText.x * .8) * .16;
+    b = .8;
+  }
+  return vec4(p, b);
+}
+void main(){
+  // cada partícula sale con un pequeño retraso propio
+  float t = clamp(uT * 1.3 - aSeed.w * .3, 0., 1.);
+  float e = t * t * t * (t * (t * 6. - 15.) + 10.);
+  vec4 A = shape(uFrom), B = shape(uTo);
+  vec3 p = mix(A.xyz, B.xyz, e);
+  float w = sin(3.14159 * e);
+
+  // remolino: brazos que giran más rápido cerca del centro, con forma de embudo
+  float r = .3 + 6. * pow(aSeed.x, .62);
+  float a = floor(aSeed.y * 3.) * 2.0944 + (aSeed.z - .5) * (aSeed.z - .5) * sign(aSeed.z - .5) * 3.4 + r * .8 - uT * (11. - r * .7);
+  vec3 v = vec3(cos(a) * r, (r - 3.6) * .55 + (fract(aSeed.z * 37.) - .5) * .7, sin(a) * r) * uFit;
+  v.yz = rot(-.85) * v.yz;
+  p = mix(p, v, w * .9);
+
+  float from = uFrom == 0 ? aTone.x : uFrom == 1 ? aTone.y : aTone.z;
+  float to   = uTo   == 0 ? aTone.x : uTo   == 1 ? aTone.y : aTone.z;
+  vColor = palette(mix(mix(from, to, e), r * .62 - .85, w * .85));   // en el remolino: naranja al centro, cian afuera
+
+  float twinkle = .72 + .28 * sin(uTime * (1.5 + aSeed.z * 3.) + aSeed.y * 40.);
+  float star = step(.988, aSeed.x);                    // unas pocas más grandes
+  vAlpha = mix(mix(A.w, B.w, e), .75, w) * twinkle;
+
+  vec4 mv = viewMatrix * vec4(p + vec3(0., .45, 0.), 1.);
+  gl_Position = projectionMatrix * mv;
+  float size = uPx * uFit * (.036 + .026 * aSeed.y + star * .06) / -mv.z;
+  gl_PointSize = max(1.6, size);
+  vAlpha *= min(1., size * size / 2.56);               // en pantallas chicas baja el brillo, no la cantidad
+}`;
+const fragmentShader = `
+varying vec3 vColor;
+varying float vAlpha;
+void main(){
+  float d = length(gl_PointCoord - .5);
+  float a = smoothstep(.5, .08, d) * vAlpha;
+  if (a < .01) discard;
+  gl_FragColor = vec4(vColor * a * .62, 1.);
+}`;
+
+/* ---------- Escena ---------- */
+const renderer = new THREE.WebGLRenderer({ canvas, powerPreference: 'high-performance' });
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#0a0516');
+const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 60);
+const U = {
+  uTime: { value: 0 }, uT: { value: 0 }, uFrom: { value: 0 }, uTo: { value: 1 }, uPx: { value: 1 },
+  uFit: { value: 1 }, uTextFit: { value: 1 }, uColors: { value: COLORS.map(c => new THREE.Color(c)) }
+};
+const geo = new THREE.BufferGeometry();
+await writeText();
+const put = (name, data, n) => geo.setAttribute(name, new THREE.BufferAttribute(data, n));
+put('position', galaxy, 3); put('aPlanet', planet, 3); put('aText', text, 3); put('aTone', tone, 3); put('aSeed', seed, 4);
+const points = new THREE.Points(geo, new THREE.ShaderMaterial({
+  uniforms: U, vertexShader, fragmentShader, transparent: true, depthTest: false, depthWrite: false,
+  blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor
+}));
+points.frustumCulled = false;
+scene.add(points);
+
+const composer = new EffectComposer(renderer);
+const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.5, 0.55, 0.08);
+composer.addPass(new RenderPass(scene, camera));
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+function resize() {
+  const w = hero.clientWidth, h = hero.clientHeight, dpr = Math.min(devicePixelRatio || 1, 1.75);
+  renderer.setPixelRatio(dpr); renderer.setSize(w, h, false);
+  composer.setPixelRatio(dpr); composer.setSize(w, h);
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+  U.uPx.value = h * dpr / (2 * Math.tan(camera.fov * Math.PI / 360));
+  const wide = 2 * 16 * Math.tan(camera.fov * Math.PI / 360) * camera.aspect;   // ancho visible en el centro
+  U.uFit.value = Math.min(1, wide * 0.92 / 12.6);
+  U.uTextFit.value = Math.min(1, wide * 0.9 / 13.4);
+}
+
+/* ---------- Línea de tiempo: galaxia > planeta > texto > galaxia ---------- */
+const LOOP = HOLD.reduce((a, b) => a + b) + TRAVEL * 3;
+let clock = 0, mx = 0, my = 0, cx = 0, cy = 0;
+function frame() {
+  let t = clock % LOOP, s = 0;
+  while (t >= HOLD[s] + TRAVEL) { t -= HOLD[s] + TRAVEL; s++; }
+  const n = (s + 1) % 3, k = Math.max(0, (t - HOLD[s]) / TRAVEL);
+  U.uFrom.value = s; U.uTo.value = n; U.uT.value = k; U.uTime.value = clock;
+  bloom.strength = THREE.MathUtils.lerp(THREE.MathUtils.lerp(BLOOM[s], BLOOM[n], k), BLOOM_TRAVEL, Math.sin(Math.PI * k));
+  cx += (mx - cx) * 0.04; cy += (my - cy) * 0.04;
+  camera.position.set(cx * 1.6, -cy * 1.1, 16); camera.lookAt(0, 0, 0);
+  composer.render();
+}
+
+const button = document.getElementById('play');
+let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches, visible = true, last = 0;
+const tick = now => { clock += Math.min(0.05, (now - last) / 1000); last = now; frame(); };
+function sync() {
+  button.setAttribute('aria-pressed', String(!playing));
+  button.setAttribute('aria-label', playing ? 'Pausar animación' : 'Reproducir animación');
+  last = performance.now();
+  renderer.setAnimationLoop(playing && visible ? tick : null);
+}
+button.addEventListener('click', () => { playing = !playing; sync(); });
+hero.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; } });
+const seen = new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); });
+const sized = new ResizeObserver(() => { resize(); frame(); });
+
+// Con "reducir movimiento" activado arranca quieta, con el nombre ya escrito
+if (!playing) clock = HOLD[0] + HOLD[1] + TRAVEL * 2 + 1;
+resize(); frame(); sync();
+seen.observe(hero); sized.observe(hero);
+hero.classList.add('on');
+window.pupitos = { ir(segundo) { playing = false; sync(); clock = segundo; frame(); } };   // pupitos.ir(20) muestra un instante
+</script>
+</body>
+</html>

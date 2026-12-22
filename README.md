@@ -31,6 +31,15 @@ pupitos-petshop/
 └── README.md
 ```
 
+## 🌌 Inicio 3D
+Página de muestra en [`inicio-3d/index.html`](inicio-3d/index.html), hecha con **three.js**: 70.000 partículas forman una galaxia espiral, un planeta con anillo y el texto PUPITOS PETSHOP, viajando en remolino entre forma y forma.
+
+- **Demo:** https://rumenco1221.github.io/pupitos-petshop/inicio-3d/
+- Movimiento calculado en la placa de video (shaders GLSL) y resplandor con `UnrealBloomPass`
+- Botón de pausa y respeto por `prefers-reduced-motion`
+- Los colores, tiempos y textos se cambian al principio del script, en "Ajustes fáciles de tocar"
+- Necesita internet: three.js y la tipografía se cargan desde un CDN
+
 ## 🚀 Cómo verlo
 **Opción rápida (solo frontend):** doble clic en `frontend/index.html`. Funciona sin servidor con los datos de `data.js`.
 
