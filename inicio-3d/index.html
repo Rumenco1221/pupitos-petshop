@@ -33,6 +33,7 @@ nav a{padding:10px 12px;text-decoration:none;border-radius:99px}
 nav a:hover{background:#ffffff1f}
 .copy{display:flex;align-items:end;justify-content:space-between;gap:20px 40px;flex-wrap:wrap;padding-bottom:max(28px,4vh)!important}
 .copy h1{max-width:15em;font-size:clamp(26px,3vw,40px)}
+.demo{display:inline-block;margin-bottom:14px;padding:5px 14px;border-radius:99px;background:var(--cyan);color:#04222b;font-weight:500;font-size:16px}
 .acts{display:flex;gap:12px;align-items:center}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:99px;background:var(--orange);color:#1c0a00;font-weight:500;text-decoration:none}
 .btn:hover{background:#ffa44f}
@@ -55,7 +56,10 @@ nav a:hover{background:#ffffff1f}
     <nav aria-label="Principal"><a href="#productos">Productos</a><a href="#contacto">Contacto</a></nav>
   </header>
   <div class="copy">
-    <h1>Todo para tu mascota, del plato a la cucha</h1>
+    <div>
+      <p class="demo">Proyecto de muestra</p>
+      <h1>Todo para tu mascota, del plato a la cucha</h1>
+    </div>
     <div class="acts">
       <a class="btn" href="#productos">Ver productos</a>
       <button id="play" type="button" aria-pressed="false" aria-label="Pausar animación">
