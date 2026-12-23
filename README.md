@@ -2,6 +2,8 @@
 
 Sitio web full stack de un petshop familiar especializado en **perros salchicha**: carrusel de cachorros (45 días a 1 año, incluidos arlequín), peluquería con reserva de turnos, alimentos **Royal Canin línea Dachshund**, reflexión sobre su cuidado y una campaña de marketing completa.
 
+**▶ [Ver la página en vivo](https://estela-oviedo-data.github.io/pupitos-petshop/)** · **🌌 [Ver el inicio en 3D](https://estela-oviedo-data.github.io/pupitos-petshop/inicio-3d/)**
+
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black) ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![Flask](https://img.shields.io/badge/Flask-000000?logo=flask) ![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite)
 
 ## ✨ Funcionalidades
@@ -32,7 +34,7 @@ pupitos-petshop/
 ```
 
 ## 🌌 Inicio 3D
-Página de muestra en [`inicio-3d/index.html`](inicio-3d/index.html), hecha con **three.js**: 70.000 partículas forman una galaxia espiral, un planeta con anillo y el texto PUPITOS PETSHOP, viajando en remolino entre forma y forma.
+Página de muestra en [el inicio en 3D](https://estela-oviedo-data.github.io/pupitos-petshop/inicio-3d/) (código en `inicio-3d/index.html`), hecha con **three.js**: 70.000 partículas forman una galaxia espiral, un planeta con anillo y el texto PUPITOS PETSHOP, viajando en remolino entre forma y forma.
 
 - **Demo:** https://estela-oviedo-data.github.io/pupitos-petshop/inicio-3d/
 - Movimiento calculado en la placa de video (shaders GLSL) y resplandor con `UnrealBloomPass`
