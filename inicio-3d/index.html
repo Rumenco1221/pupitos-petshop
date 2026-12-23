@@ -349,5 +349,12 @@ seen.observe(hero); sized.observe(hero);
 hero.classList.add('on');
 window.pupitos = { ir(segundo) { playing = false; sync(); clock = segundo; frame(); } };   // pupitos.ir(20) muestra un instante
 </script>
+<script>
+// Desde el enlace para redes (?ver=demo) no se muestran enlaces al código
+if (new URLSearchParams(location.search).get("ver") === "demo") {
+  const quitar = () => document.querySelectorAll('a[href*="github.com"]').forEach((a) => (a.closest("dd")?.parentElement || a).remove());
+  quitar(); new MutationObserver(quitar).observe(document.body, { childList: true, subtree: true });
+}
+</script>
 </body>
 </html>
