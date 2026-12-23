@@ -34,7 +34,7 @@ pupitos-petshop/
 ```
 
 ## 🌌 Inicio 3D
-Página de muestra en [el inicio en 3D](https://estela-oviedo-data.github.io/pupitos-petshop/inicio-3d/) (código en `inicio-3d/index.html`), hecha con **three.js**: 70.000 partículas forman una galaxia espiral, un planeta con anillo y el texto PUPITOS PETSHOP, viajando en remolino entre forma y forma.
+Página de muestra: [ver el inicio en 3D](https://estela-oviedo-data.github.io/pupitos-petshop/inicio-3d/) (código en `inicio-3d/index.html`), hecha con **three.js**: 70.000 partículas forman una galaxia espiral, un planeta con anillo y el texto PUPITOS PETSHOP, viajando en remolino entre forma y forma.
 
 - **Demo:** https://estela-oviedo-data.github.io/pupitos-petshop/inicio-3d/
 - Movimiento calculado en la placa de video (shaders GLSL) y resplandor con `UnrealBloomPass`
